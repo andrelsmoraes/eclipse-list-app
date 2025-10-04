@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading">Carregando</string>
+    <string name="eclipse_list_empty">Nenhum registro de eclipse encontrado</string>
+    <string name="type_solar_annular">Solar Anular</string>
+    <string name="type_solar_partial">Solar Parcial</string>
+    <string name="type_solar_total">Solar Total</string>
+    <string name="type_lunar_penumbral">Lunar Penumbral</string>
+    <string name="type_lunar_partial">Lunar Parcial</string>
+    <string name="type_lunar_total">Lunar Total</string>
+</resources>
