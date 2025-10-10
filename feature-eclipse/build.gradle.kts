@@ -50,13 +50,19 @@ dependencies {
 
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation)
+    implementation(libs.androidx.material3)
     ksp(libs.hilt.compiler)
 
     implementation(libs.timber)
 
     implementation(libs.retrofit)
 
-    testImplementation(libs.junit)
+    testImplementation(libs.bundles.test.unit)
+    testImplementation(libs.okhttp.mockserver)
+    testImplementation(libs.retrofit.moshi)
+    testImplementation(libs.moshi)
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    testImplementation(kotlin("test"))
 }

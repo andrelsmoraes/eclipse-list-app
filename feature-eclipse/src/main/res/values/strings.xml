@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="loading">Loading</string>
+    <string name="try_again">Try again</string>
+
+    <string name="eclipse_list_title">Eclipse List</string>
     <string name="eclipse_list_empty">No eclipse results found</string>
+    <string name="eclipse_list_error_generic">Error loading eclipses</string>
+
     <string name="type_solar_annular">Solar (Annular)</string>
     <string name="type_solar_partial">Solar (Partial)</string>
     <string name="type_solar_total">Solar (Total)</string>
