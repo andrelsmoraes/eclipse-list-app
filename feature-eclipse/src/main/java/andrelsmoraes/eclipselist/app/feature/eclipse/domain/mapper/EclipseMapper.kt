@@ -5,6 +5,9 @@ import andrelsmoraes.eclipselist.app.feature.eclipse.domain.model.Eclipse
 import andrelsmoraes.eclipselist.app.feature.eclipse.domain.model.Type
 import java.util.UUID
 
+/**
+ * Maps an [EclipseDto] to an [Eclipse] domain model.
+ */
 fun EclipseDto.toModel() = runCatching {
     Eclipse(
         id = UUID.fromString(id),

@@ -5,6 +5,9 @@ import com.squareup.moshi.ToJson
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
+/**
+ * Moshi adapter to convert between [LocalDate] and its ISO-8601 string representation.
+ */
 internal class LocalDateAdapter {
 
     @FromJson

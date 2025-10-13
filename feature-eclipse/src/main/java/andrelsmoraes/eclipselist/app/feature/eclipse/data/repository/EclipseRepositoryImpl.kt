@@ -8,15 +8,22 @@ import andrelsmoraes.eclipselist.app.feature.eclipse.domain.repository.EclipseRe
 import andrelsmoraes.eclipselist.app.network.data.mapper.getData
 import javax.inject.Inject
 
+/**
+ * Implementation of [EclipseRepository] that uses an in-memory data store and fetches data from
+ * the [EclipseApi].
+ *
+ * TODO Replace in-memory storage with a persistent local database
+ * TODO Implement offline-first strategy and data synchronization using a worker
+ *
+ * @param eclipseApi The API service for fetching eclipse data.
+ */
 class EclipseRepositoryImpl @Inject constructor(
-    //TODO use local database - DAO
     val eclipseApi: EclipseApi
 ) : EclipseRepository {
     private val inMemoryData: MutableSet<Eclipse> = mutableSetOf()
 
     override suspend fun create(eclipse: Eclipse) {
         inMemoryData.add(eclipse)
-        // TODO send to API
     }
 
     override suspend fun listAll(): List<Eclipse> {
@@ -26,7 +33,6 @@ class EclipseRepositoryImpl @Inject constructor(
         return inMemoryData.toList()
     }
 
-    //TODO offline first strategy - move sync to a worker
     private suspend fun importFromApi() =
         eclipseApi.listAll()
             .getData()

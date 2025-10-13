@@ -43,8 +43,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.util.UUID
 
-
-//TODO navigation
+/**
+ * Composable function that sets up the route for the Eclipse List screen. It acts as the entry
+ * point for displaying the list of eclipses through the [EclipseListScreen] composable.
+ *
+ * TODO configure navigation
+ *
+ * @param modifier Modifier to apply to the root composable.
+ * @param viewModel The ViewModel responsible for managing the Eclipse List state. Defaults to a Hilt-injected ViewModel.
+ */
 @Composable
 fun EclipseListRoute(
     modifier: Modifier = Modifier,
@@ -60,6 +67,15 @@ fun EclipseListRoute(
     )
 }
 
+/**
+ * Composable function that displays the Eclipse List screen, including the top app bar, content
+ * based on the current UI state, and error handling through a snackbar.
+ *
+ * @param modifier Modifier to apply to the root composable.
+ * @param uiState The current UI state of the Eclipse List screen.
+ * @param onTryAgain Callback function to be invoked when the user wants to retry loading data.
+ * @param onDismissError Callback function to be invoked when the user dismisses an error message
+ */
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun EclipseListScreen(

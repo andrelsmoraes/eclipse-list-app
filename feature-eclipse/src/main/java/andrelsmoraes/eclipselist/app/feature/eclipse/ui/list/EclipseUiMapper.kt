@@ -11,10 +11,19 @@ import java.text.DateFormat
 import java.util.Date
 import javax.inject.Inject
 
+/**
+ * Maps [Eclipse] to [EclipseUiItem] for display in the UI.
+ */
 class EclipseUiMapper @Inject constructor(
     @param:ApplicationContext val context: Context
 ) {
 
+    /**
+     * Maps a given [eclipse] to an [EclipseUiItem].
+     *
+     * It formats the date to a long date string and maps the eclipse type to a localized
+     * string resource. It also provides a composable icon representation of the eclipse type.
+     */
     fun toUiItem(eclipse: Eclipse) =
         EclipseUiItem(
             id = eclipse.id,

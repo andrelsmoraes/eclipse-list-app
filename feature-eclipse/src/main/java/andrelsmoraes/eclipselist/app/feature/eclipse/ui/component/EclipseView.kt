@@ -14,6 +14,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlin.math.min
 
+/**
+ * Displays an eclipse view based on the given eclipse type.
+ *
+ * @param type The type of eclipse to display.
+ */
 @Composable
 fun EclipseView(type: Type) {
     when (type) {
@@ -26,8 +31,19 @@ fun EclipseView(type: Type) {
     }
 }
 
+/**
+ * Displays a customizable eclipse view with specified colors, size, and offset.
+ *
+ * @param modifier Modifier to apply to the eclipse view.
+ * @param backgroundColor The color of the background circle.
+ * @param foregroundColor The color of the foreground circle.
+ * @param foregroundRadiusRatio The ratio of the foreground circle's radius to the background
+ * circle's radius.
+ * @param offsetPercentage The percentage of offset for the foreground circle relative to the
+ * background circle.
+ */
 @Composable
-fun EclipseView(
+private fun EclipseView(
     modifier: Modifier = Modifier,
     backgroundColor: Color,
     foregroundColor: Color,

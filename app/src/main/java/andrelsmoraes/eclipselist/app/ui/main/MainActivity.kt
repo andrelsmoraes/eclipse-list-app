@@ -1,4 +1,4 @@
-package andrelsmoraes.eclipselist.app.main
+package andrelsmoraes.eclipselist.app.ui.main
 
 import andrelsmoraes.eclipselist.app.feature.eclipse.ui.list.EclipseListRoute
 import andrelsmoraes.eclipselist.app.ui.theme.EclipseListAppTheme
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             EclipseListAppTheme {
                 EclipseListRoute(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.Companion.fillMaxSize()
                 )
             }
         }
