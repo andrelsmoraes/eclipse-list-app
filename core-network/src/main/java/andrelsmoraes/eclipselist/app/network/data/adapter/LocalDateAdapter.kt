@@ -17,6 +17,7 @@ internal class LocalDateAdapter {
 
     @ToJson
     fun toApi(localDate: LocalDate): String {
+        //TODO Create a LocalDate formatter to be reused
         return localDate.format(DateTimeFormatter.ISO_LOCAL_DATE)
     }
 }

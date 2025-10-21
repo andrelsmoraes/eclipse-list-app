@@ -19,7 +19,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
     // Update address for testing locally
-    private const val BASE_URL = "http://192.168.0.0:8080/"
+    private const val BASE_URL = "http://192.168.0.204:8080/"
 
     @Provides
     fun provideLoggingInterceptor(): HttpLoggingInterceptor {

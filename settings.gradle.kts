@@ -23,3 +23,4 @@ rootProject.name = "eclipse-list-app"
 include(":app")
 include(":core-network")
 include(":feature-eclipse")
+include(":core-database")

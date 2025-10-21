@@ -18,7 +18,7 @@ import javax.inject.Inject
  * @param eclipseApi The API service for fetching eclipse data.
  */
 class EclipseRepositoryImpl @Inject constructor(
-    val eclipseApi: EclipseApi
+    val eclipseApi: EclipseApi,
 ) : EclipseRepository {
     private val inMemoryData: MutableSet<Eclipse> = mutableSetOf()
 

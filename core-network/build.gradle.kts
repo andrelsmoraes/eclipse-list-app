@@ -48,5 +48,4 @@ dependencies {
     implementation(libs.bundles.network)
 
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
 }

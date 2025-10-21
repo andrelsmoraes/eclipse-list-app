@@ -9,9 +9,9 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.confirmVerified
 import io.mockk.mockk
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import org.junit.After
-import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 import java.util.UUID
@@ -21,11 +21,6 @@ class EclipseListViewModelTest {
     private val listAllEclipsesUseCase: ListAllEclipsesUseCase = mockk()
     private val eclipseUiMapper: EclipseUiMapper = mockk()
     private lateinit var viewModel: EclipseListViewModel
-
-    @Before
-    fun setUp() {
-        viewModel = EclipseListViewModel(listAllEclipsesUseCase, eclipseUiMapper)
-    }
 
     @After
     fun tearDown() {
@@ -64,12 +59,15 @@ class EclipseListViewModelTest {
                 typeIcon = {}
             )
         )
-        coEvery { listAllEclipsesUseCase() } returns eclipses
+        coEvery { listAllEclipsesUseCase() } coAnswers {
+            delay(250)
+            eclipses
+        }
         coEvery { eclipseUiMapper.toUiItem(any()) } returnsMany uiItems
 
-        viewModel.uiState.test {
-            viewModel.onLoadEclipses()
+        viewModel = EclipseListViewModel(listAllEclipsesUseCase, eclipseUiMapper)
 
+        viewModel.uiState.test {
             awaitItem() shouldBe EclipseListUiState.Loading
             awaitItem() shouldBe EclipseListUiState.Content(eclipses = uiItems)
         }
@@ -83,11 +81,14 @@ class EclipseListViewModelTest {
 
     @Test
     fun emitsLoadingAndEmptyState_whenNoEclipsesAreAvailable() = runTest {
-        coEvery { listAllEclipsesUseCase() } returns emptyList()
+        coEvery { listAllEclipsesUseCase() } coAnswers {
+            delay(250)
+            emptyList()
+        }
+
+        viewModel = EclipseListViewModel(listAllEclipsesUseCase, eclipseUiMapper)
 
         viewModel.uiState.test {
-            viewModel.onLoadEclipses()
-
             awaitItem() shouldBe EclipseListUiState.Loading
             awaitItem() shouldBe EclipseListUiState.Empty()
         }
@@ -98,11 +99,14 @@ class EclipseListViewModelTest {
 
     @Test
     fun emitsLoadingAndGenericErrorState_whenUseCaseThrowsException() = runTest {
-        coEvery { listAllEclipsesUseCase() } throws Exception("Unexpected error")
+        coEvery { listAllEclipsesUseCase() } coAnswers {
+            delay(250)
+            throw Exception("Unexpected error")
+        }
+
+        viewModel = EclipseListViewModel(listAllEclipsesUseCase, eclipseUiMapper)
 
         viewModel.uiState.test {
-            viewModel.onLoadEclipses()
-
             awaitItem() shouldBe EclipseListUiState.Loading
             awaitItem() shouldBe EclipseListUiState.Empty(errorState = ErrorState.Generic)
         }
@@ -112,12 +116,14 @@ class EclipseListViewModelTest {
 
     @Test
     fun updatesUiStateToDismissError_whenErrorIsDismissed() = runTest {
-        coEvery { listAllEclipsesUseCase() } throws Exception("Unexpected error")
+        coEvery { listAllEclipsesUseCase() } coAnswers {
+            delay(250)
+            throw Exception("Unexpected error")
+        }
 
+        viewModel = EclipseListViewModel(listAllEclipsesUseCase, eclipseUiMapper)
 
         viewModel.uiState.test {
-            viewModel.onLoadEclipses()
-
             awaitItem() shouldBe EclipseListUiState.Loading
             awaitItem() shouldBe EclipseListUiState.Empty(errorState = ErrorState.Generic)
         }

@@ -30,6 +30,10 @@ class EclipseListViewModel @Inject constructor(
     )
     val uiState: StateFlow<EclipseListUiState> = mutableUiState.asStateFlow()
 
+    init {
+        onLoadEclipses()
+    }
+
     /**
      * Loads the list of eclipses and updates the UI state accordingly.
      * Handles both successful and error scenarios.
